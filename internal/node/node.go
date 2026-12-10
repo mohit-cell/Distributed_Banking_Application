@@ -204,7 +204,7 @@ func (s *NodeServer) StartServer() {
 	addr := s.node.Address
 	lis, err := net.Listen("tcp", addr)
 	if err != nil {
-		log.Fatalf("Node %s failed to listen on %s: %v", s.node.ID, addr, err)
+		log.Fatalf("Node %d failed to listen on %s: %v", s.node.ID, addr, err)
 	}
 
 	grpcServer := grpc.NewServer()
@@ -212,7 +212,7 @@ func (s *NodeServer) StartServer() {
 
 	log.Printf("Node %d running gRPC server at %s", s.node.ID, addr)
 	if err := grpcServer.Serve(lis); err != nil {
-		log.Fatalf("Node %s failed to serve: %v", s.node.ID, err)
+		log.Fatalf("Node %d failed to serve: %v", s.node.ID, err)
 	}
 }
 

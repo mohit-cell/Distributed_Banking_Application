@@ -7,6 +7,7 @@ import (
 
 	"bufio"
 	"context"
+	"flag"
 	"fmt"
 	"log"
 	"net"
@@ -36,7 +37,18 @@ func startClientControlServer(cm *client.ClientManager) {
 
 // CSE535-F25-Project-3-Testcases
 func main() {
-	sets := client.ParseCSV("C:/Users/skotha/Downloads/CSE535-F25-Project-3-Testcases.csv")
+	csvPath := flag.String("csv", "", "path to a testcase CSV file")
+	flag.Parse()
+	if *csvPath == "" {
+		log.Fatal("provide a testcase file with -csv, for example: -csv examples/basic.csv")
+	}
+	if _, err := os.Stat(*csvPath); err != nil {
+		log.Fatalf("cannot read testcase file %q: %v", *csvPath, err)
+	}
+	sets := client.ParseCSV(*csvPath)
+	if len(sets) == 0 {
+		log.Fatalf("no testcase sets found in %q", *csvPath)
+	}
 
 	peers := map[int32]string{
 		1: "localhost:50051",
